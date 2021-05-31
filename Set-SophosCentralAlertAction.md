@@ -66,7 +66,7 @@ Accept wildcard characters: False
 ```
 
 ### -Message
-{{ Fill Message Description }}
+Message to send for the action.
 
 ```yaml
 Type: String
