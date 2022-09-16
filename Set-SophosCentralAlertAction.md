@@ -24,7 +24,7 @@ Update an alert in Sophos Central
 
 ### EXAMPLE 1
 ```
-Set-SophosCentralAlertAction. -AlertID "6d41e78e-0360-4de3-8669-bb7b797ee515" -Action "clearThreat"
+Set-SophosCentralAlertAction -AlertID "6d41e78e-0360-4de3-8669-bb7b797ee515" -Action "clearThreat"
 ```
 
 ## PARAMETERS

@@ -28,7 +28,7 @@ Invoke-SophosCentralEndpointScan -EndpointID "6d41e78e-0360-4de3-8669-bb7b797ee5
 
 ### EXAMPLE 2
 ```
-Invoke-SophosCentralEndpointScan -EndpointID (Get-SophosCentralEndpoints).ID
+Invoke-SophosCentralEndpointScan -EndpointID (Get-SophosCentralEndpoint).ID
 ```
 
 ## PARAMETERS
