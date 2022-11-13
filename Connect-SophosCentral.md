@@ -34,6 +34,10 @@ Sophos partners can use a partner client id/secret to connect to their customer 
 Follow Step 1 here to create it
 https://developer.sophos.com/getting-started
 
+Sophos enterprise customers can connect to their tenants using a client/secret.
+Follow Step 1 here to create it
+\<https://developer.sophos.com/getting-started-organization\>
+
 ## EXAMPLES
 
 ### EXAMPLE 1
@@ -113,6 +117,7 @@ Accept wildcard characters: False
 ### -SecretVault
 Login using a client ID and client secret retrieved from Secret Vault (Microsoft.PowerShell.SecretManagement).
 Setup example found in https://github.com/simon-r-watson/SophosCentral/wiki/AzureKeyVaultExample
+This is not exclusive to using it with Azure Key Vault, you can use other providers supported by Microsoft.PowerShell.SecretManagement, such as a local one
 
 ```yaml
 Type: SwitchParameter
@@ -127,7 +132,7 @@ Accept wildcard characters: False
 ```
 
 ### -AzKeyVault
-Use when the Secret Vault is stored in Azure Key Vault
+Calls Connect-AzAccount before retrieving the secrets from the secret vault, this can be skipped if you are already connected
 Uses the Microsoft.PowerShell.SecretManagement and Az.KeyVault modules for retrieving secrets
 Setup example found in https://github.com/simon-r-watson/SophosCentral/wiki/AzureKeyVaultExample
 
@@ -144,7 +149,7 @@ Accept wildcard characters: False
 ```
 
 ### -SecretVaultName
-{{ Fill SecretVaultName Description }}
+Name of the secret vault, defaults to AzKV
 
 ```yaml
 Type: String
@@ -159,7 +164,7 @@ Accept wildcard characters: False
 ```
 
 ### -SecretVaultClientIDName
-{{ Fill SecretVaultClientIDName Description }}
+Name of the secret containing the client ID in the vault
 
 ```yaml
 Type: String
@@ -174,7 +179,7 @@ Accept wildcard characters: False
 ```
 
 ### -SecretVaultClientSecretName
-{{ Fill SecretVaultClientSecretName Description }}
+Name of the secret containing the client secret in the vault
 
 ```yaml
 Type: String

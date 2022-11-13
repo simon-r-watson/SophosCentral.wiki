@@ -8,7 +8,7 @@ schema: 2.0.0
 # Get-SophosCentralTenantInfo
 
 ## SYNOPSIS
-Get information of the current tenant
+Get information of the tenant the service principal resides in
 
 ## SYNTAX
 
@@ -17,7 +17,7 @@ Get-SophosCentralTenantInfo [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-Get information of the current tenant
+Get information of the tenant the service principal resides in
 
 ## EXAMPLES
 

@@ -8,7 +8,7 @@ schema: 2.0.0
 # Get-SophosCentralCustomerTenant
 
 ## SYNOPSIS
-List Sophos Central customer tenants that can be connected too (for Sophos partners only)
+List Sophos Central customer/enterprise tenants that can be connected too (for Sophos partners/enterprise customers only)
 
 ## SYNTAX
 
@@ -17,7 +17,7 @@ Get-SophosCentralCustomerTenant [<CommonParameters>]
 ```
 
 ## DESCRIPTION
-List Sophos Central customer tenants that can be connected too (for Sophos partners only)
+List Sophos Central customer/enterprise tenants that can be connected too (for Sophos partners/enterprise customers only)
 
 ## EXAMPLES
 
@@ -42,4 +42,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 [https://developer.sophos.com/docs/partner-v1/1/routes/tenants/get](https://developer.sophos.com/docs/partner-v1/1/routes/tenants/get)
 
 [https://developer.sophos.com/getting-started](https://developer.sophos.com/getting-started)
+
+[https://developer.sophos.com/getting-started-organization](https://developer.sophos.com/getting-started-organization)
 
