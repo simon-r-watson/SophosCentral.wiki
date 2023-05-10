@@ -12,38 +12,39 @@ Run a saved EDR query or an ad hoc query on remote endpoints.
 
 ## SYNTAX
 
-### CannedQuery
-```
-Invoke-SophosCentralLiveDiscoverQueryRun [-categoryId <String>] -queryId <String> [-endpointFilters <Array>]
- [-healthStatus <Array>] [-type <Array>] [-tamperProtectionEnabled <Boolean>] [-lockdownStatus <Array>]
- [-ids <Array>] [-lastSeenBefore <String>] [-lastSeenAfter <String>] [-hostnameContains <String>]
- [-associatedPersonContains <String>] [-groupNameContains <String>] [-os <String>] [-ipAddresses <Array>]
- [-search <String>] [-searchFields <Array>] [-variables <Array>] [<CommonParameters>]
-```
-
 ### CustomBody
 ```
 Invoke-SophosCentralLiveDiscoverQueryRun -customBody <Hashtable> [<CommonParameters>]
 ```
 
+### CannedQuery
+```
+Invoke-SophosCentralLiveDiscoverQueryRun [-categoryId <String>] -queryId <String> [-healthStatus <Array>]
+ [-type <Array>] [-tamperProtectionEnabled <Boolean>] [-lockdownStatus <Array>] [-ids <Array>]
+ [-lastSeenBefore <String>] [-lastSeenAfter <String>] [-hostnameContains <String>]
+ [-associatedPersonContains <String>] [-groupNameContains <String>] [-os <Array>] [-ipAddresses <Array>]
+ [-search <String>] [-searchFields <Array>] [-variables <Array>] [<CommonParameters>]
+```
+
 ### CustomQuery
 ```
-Invoke-SophosCentralLiveDiscoverQueryRun -Query <String> [-queryName <String>] [-endpointFilters <Array>]
- [-healthStatus <Array>] [-type <Array>] [-tamperProtectionEnabled <Boolean>] [-lockdownStatus <Array>]
- [-ids <Array>] [-lastSeenBefore <String>] [-lastSeenAfter <String>] [-hostnameContains <String>]
- [-associatedPersonContains <String>] [-groupNameContains <String>] [-os <String>] [-ipAddresses <Array>]
+Invoke-SophosCentralLiveDiscoverQueryRun -query <String> [-queryName <String>] [-healthStatus <Array>]
+ [-type <Array>] [-tamperProtectionEnabled <Boolean>] [-lockdownStatus <Array>] [-ids <Array>]
+ [-lastSeenBefore <String>] [-lastSeenAfter <String>] [-hostnameContains <String>]
+ [-associatedPersonContains <String>] [-groupNameContains <String>] [-os <Array>] [-ipAddresses <Array>]
  [-search <String>] [-searchFields <Array>] [-variables <Array>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
 Run a saved EDR query or an ad hoc query on remote endpoints.
 
-The values in the example bodies below may not be correct (such as the variables sub hashtables), but the structure of the hashtable should be correct
-
 ## EXAMPLES
 
 ### EXAMPLE 1
 ```
+Full custom body:
+```
+
 $body = @{
     'matchEndpoints' = @{
         'filters' = @(
@@ -58,32 +59,55 @@ $body = @{
     }
 }
 $query = Invoke-SophosCentralLiveDiscoverQueryRun -customBody $body
-```
 
 ### EXAMPLE 2
 ```
+Custom query with filters:
 Invoke-SophosCentralLiveDiscoverQueryRun -query "select * from file WHERE path = 'c:\windows\system32\drivers\etc\hosts'" -endpointFilters (@{hostnameContains="17"},@{type=@("computer")})
 ```
 
 ### EXAMPLE 3
 ```
-Invoke-SophosCentralLiveDiscoverQueryRun -query "select * from file WHERE path = 'c:\windows\system32\drivers\etc\hosts'" -endpointFilters (@{hostnameContains="17"},@{type=@("computer")})
+Invoke-SophosCentralLiveDiscoverQueryRun -query "select * from file WHERE path = 'c:\windows\system32\drivers\etc\hosts'" -ipAddresses ("192.168.0.1") -hostnameContains "cthulu"
 ```
 
 ### EXAMPLE 4
 ```
-Invoke-SophosCentralLiveDiscoverQueryRun -query "select * from file WHERE path = 'c:\windows\system32\drivers\etc\hosts'" -ipAddresses ("10.164.5.150") -hostnameContains "17"
+Custom query with variables:
+Invoke-SophosCentralLiveDiscoverQueryRun -query 'select * from file WHERE path = $$path$$' -ipAddresses ("192.168.0.1") -variables (@{name='path';dataType='text';value='c:\windows\system32\drivers\etc\host'})
 ```
 
 ### EXAMPLE 5
 ```
-Invoke-SophosCentralLiveDiscoverQueryRun -query 'select * from file WHERE path = $$path$$' -ipAddresses ("10.164.5.150") -variables (@{name='path';dataType='text';value='c:\windows\system32\drivers\etc\host'}) -verbose
+Canned query with variables and filter:
+Variables are an array of hashes!:
+Invoke-SophosCentralLiveDiscoverQueryRun -queryID c2942032-fecc-4b04-b3e8-f0485bc3f40a -variables @(
+    @{name='start_time';dataType='dateTime';value=(get-date).addDays(-5)},
+    @{name='ip_address';dataType='text';value='8.8.8.8'},
+    @{name='end_time';dataType='dateTime';value=get-date}) -ipAddresses ("192.168.0.1")
 ```
 
 ## PARAMETERS
 
+### -customBody
+The query to run as a hashtable, see this for query options - https://developer.sophos.com/docs/live-discover-query-v1/1/routes/queries/runs/post
+The values in the example bodies below may not be correct (such as the variables sub hash tables), but the structure of the hashtable should be correct
+
+```yaml
+Type: Hashtable
+Parameter Sets: CustomBody
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
 ### -categoryId
-{{ Fill categoryId Description }}
+string (uuid)
+Query category ID.
 
 ```yaml
 Type: String
@@ -98,7 +122,8 @@ Accept wildcard characters: False
 ```
 
 ### -queryId
-{{ Fill queryId Description }}
+string (uuid)
+Saved query ID.
 
 ```yaml
 Type: String
@@ -112,23 +137,11 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -customBody
-The query to run as a hashtable, see this for query options - https://developer.sophos.com/docs/live-discover-query-v1/1/routes/queries/runs/post
-
-```yaml
-Type: Hashtable
-Parameter Sets: CustomBody
-Aliases:
-
-Required: True
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -Query
-{{ Fill Query Description }}
+### -query
+string
+SQL statement for the query.
+This can contain replacement variables wrapped in $$ (double dollar sign) delimiters.
+15 ≤ length ≤ 50000
 
 ```yaml
 Type: String
@@ -143,7 +156,9 @@ Accept wildcard characters: False
 ```
 
 ### -queryName
-{{ Fill queryName Description }}
+string
+Name for the ad hoc query.
+1 ≤ length ≤ 300.
 
 ```yaml
 Type: String
@@ -157,23 +172,9 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -endpointFilters
-{{ Fill endpointFilters Description }}
-
-```yaml
-Type: Array
-Parameter Sets: CannedQuery, CustomQuery
-Aliases:
-
-Required: False
-Position: Named
-Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
 ### -healthStatus
-{{ Fill healthStatus Description }}
+array
+Find endpoints by health status.
 
 ```yaml
 Type: Array
@@ -188,7 +189,8 @@ Accept wildcard characters: False
 ```
 
 ### -type
-{{ Fill type Description }}
+array
+Find endpoints by type.
 
 ```yaml
 Type: Array
@@ -203,7 +205,8 @@ Accept wildcard characters: False
 ```
 
 ### -tamperProtectionEnabled
-{{ Fill tamperProtectionEnabled Description }}
+boolean
+Find endpoints by whether Tamper Protection is turned on.
 
 ```yaml
 Type: Boolean
@@ -218,7 +221,8 @@ Accept wildcard characters: False
 ```
 
 ### -lockdownStatus
-{{ Fill lockdownStatus Description }}
+array
+Find endpoints by lockdown status.
 
 ```yaml
 Type: Array
@@ -233,7 +237,9 @@ Accept wildcard characters: False
 ```
 
 ### -ids
-{{ Fill ids Description }}
+array
+Find endpoints with the specified IDs.
+Must contain from 1 to 1000 items.
 
 ```yaml
 Type: Array
@@ -248,7 +254,8 @@ Accept wildcard characters: False
 ```
 
 ### -lastSeenBefore
-{{ Fill lastSeenBefore Description }}
+string
+Find endpoints that were last seen before the given date and time (UTC) or a duration relative to the current date and time (exclusive).
 
 ```yaml
 Type: String
@@ -263,7 +270,8 @@ Accept wildcard characters: False
 ```
 
 ### -lastSeenAfter
-{{ Fill lastSeenAfter Description }}
+string
+Find endpoints that were last seen after the given date and time (UTC) or a duration relative to the current date and time (inclusive).
 
 ```yaml
 Type: String
@@ -278,7 +286,8 @@ Accept wildcard characters: False
 ```
 
 ### -hostnameContains
-{{ Fill hostnameContains Description }}
+string
+Find endpoints where the hostname contains the given string.
 
 ```yaml
 Type: String
@@ -293,7 +302,8 @@ Accept wildcard characters: False
 ```
 
 ### -associatedPersonContains
-{{ Fill associatedPersonContains Description }}
+string
+Find endpoints where the name of the person associated with the endpoint contains the given string.
 
 ```yaml
 Type: String
@@ -308,7 +318,8 @@ Accept wildcard characters: False
 ```
 
 ### -groupNameContains
-{{ Fill groupNameContains Description }}
+string
+Find endpoints where the name of the group the endpoint is in contains the given string.
 
 ```yaml
 Type: String
@@ -323,10 +334,11 @@ Accept wildcard characters: False
 ```
 
 ### -os
-{{ Fill os Description }}
+array
+Matches endpoints with any of the supplied operating system versions.
 
 ```yaml
-Type: String
+Type: Array
 Parameter Sets: CannedQuery, CustomQuery
 Aliases:
 
@@ -338,7 +350,8 @@ Accept wildcard characters: False
 ```
 
 ### -ipAddresses
-{{ Fill ipAddresses Description }}
+array
+Find endpoints by IP addresses.
 
 ```yaml
 Type: Array
@@ -353,7 +366,8 @@ Accept wildcard characters: False
 ```
 
 ### -search
-{{ Fill search Description }}
+string
+Term to search for in the specified search fields.
 
 ```yaml
 Type: String
@@ -368,7 +382,9 @@ Accept wildcard characters: False
 ```
 
 ### -searchFields
-{{ Fill searchFields Description }}
+array
+List of search fields for finding the given search term.
+Defaults to all applicable fields.
 
 ```yaml
 Type: Array
@@ -383,7 +399,18 @@ Accept wildcard characters: False
 ```
 
 ### -variables
-{{ Fill variables Description }}
+Values of variables to be replaced in the template SQL.
+Array of hashes each contains the following keys:
+    name        Variable name
+    dataType    Data types supported for EDR Data Lake queries.
+                The following values are allowed:
+                    double, integer, text, dateTime, boolean
+    value	    String value of the variable.
+    pivotType	The meaning of an input parameter of a query.
+                The following values are allowed:
+                    deviceId, deviceName, sophosPid, ipAddress, username, sha256, filePath, registryKey, url
+
+Filter parameters - up to 5 may be specified - if no filter parameter are specified the matchEndpoints=all is added
 
 ```yaml
 Type: Array

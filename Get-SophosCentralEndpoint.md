@@ -16,7 +16,7 @@ Get Endpoints in Sophos Central (Workstations, Servers)
 Get-SophosCentralEndpoint [[-HealthStatus] <String[]>] [[-Type] <String[]>]
  [[-TamperProtectionEnabled] <Boolean>] [[-LockdownStatus] <String[]>] [[-IsolationStatus] <String>]
  [[-HostnameContains] <String>] [[-IpAddresses] <String>] [[-MacAddresses] <String>]
- [[-LastSeenBefore] <Object>] [[-LastSeenAfter] <Object>] [<CommonParameters>]
+ [[-LastSeenBefore] <Object>] [[-LastSeenAfter] <Object>] [[-ID] <String[]>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -27,56 +27,65 @@ Get Endpoints in Sophos Central (Workstations, Servers)
 ### EXAMPLE 1
 ```
 Get-SophosCentralEndpoint
-List all endpoints in the tenant
 ```
+
+List all endpoints in the tenant
 
 ### EXAMPLE 2
 ```
 Get-SophosCentralEndpoint -HealthStatus 'bad'
-List all endpoints with a bad health status
 ```
+
+List all endpoints with a bad health status
 
 ### EXAMPLE 3
 ```
 Get-SophosCentralEndpoint -TamperProtectionEnabled $false
-List all endpoints with tamper protection disabled
 ```
+
+List all endpoints with tamper protection disabled
 
 ### EXAMPLE 4
 ```
 Get-SophosCentralEndpoint -LastSeenBefore '-P90D'
-List all endpoints seen more than 90 day ago
 ```
+
+List all endpoints seen more than 90 day ago
 
 ### EXAMPLE 5
 ```
 Get-SophosCentralEndpoint -LastSeenAfter '-P1D'
-List all endpoints seen in the last 1 day
 ```
+
+List all endpoints seen in the last 1 day
 
 ### EXAMPLE 6
 ```
 Get-SophosCentralEndpoint -LastSeenAfter (Get-Date).AddDays(-1)
-List all endpoints seen in the last 1 day
 ```
+
+List all endpoints seen in the last 1 day
 
 ### EXAMPLE 7
 ```
 Get-SophosCentralEndpoint -LastSeenAfter '-PT2H'
-List all endpoints seen in the last 2 hours
 ```
+
+List all endpoints seen in the last 2 hours
 
 ### EXAMPLE 8
 ```
 Get-SophosCentralEndpoint -LastSeenAfter '-PT20M'
-List all endpoints seen in the last 20 minutes
 ```
+
+List all endpoints seen in the last 20 minutes
 
 ### EXAMPLE 9
 ```
 Get-SophosCentralEndpoint -LastSeenAfter '-P3DT4H5M0S'
-List all endpoints seen in the last 3 days 4 hours 5 minutes and 0 seconds
 ```
+
+List all endpoints seen in the last 3 days 4 hours 5 minutes and 0 seconds
 
 ## PARAMETERS
 
@@ -232,6 +241,21 @@ Aliases:
 
 Required: False
 Position: 10
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ID
+Find endpoints with the specified IDs.
+
+```yaml
+Type: String[]
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: 11
 Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False

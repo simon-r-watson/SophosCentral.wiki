@@ -12,8 +12,21 @@ Run a query against the Sophos Data Lake.
 
 ## SYNTAX
 
+### SavedQuery
 ```
-Invoke-SophosCentralXDRQueryRun -CustomBody <Hashtable> [<CommonParameters>]
+Invoke-SophosCentralXDRQueryRun [-categoryId <String>] -queryId <String> [-From <Object>] [-To <Object>]
+ [-ids <Array>] [-variables <Array>] [<CommonParameters>]
+```
+
+### CustomBody
+```
+Invoke-SophosCentralXDRQueryRun -customBody <Hashtable> [<CommonParameters>]
+```
+
+### CustomQuery
+```
+Invoke-SophosCentralXDRQueryRun -Query <String> [-From <Object>] [-To <Object>] [-queryName <String>]
+ [-ids <Array>] [-variables <Array>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -72,25 +85,159 @@ $query = Invoke-SophosCentralXDRQueryRun -CustomBody $body
 
 ### EXAMPLE 3
 ```
-$body = @{
-    'savedQuery' = @{
-        'queryId' = '4c966626-8dac-47a5-920e-2a31c7eeacba'
-    }
-}
-$query = Invoke-SophosCentralXDRQueryRun -CustomBody $body
+$query = Invoke-SophosCentralXDRQueryRun -Query "SELECT name, meta_hostname FROM xdr_data WHERE query_name = 'windows_startup_items'  AND name = 'someSVC'" -From (Get-Date).AddDays(-7) -to get-date
+```
+
+### EXAMPLE 4
+```
+$query = Invoke-SophosCentralXDRQueryRun -Query "SELECT name, meta_hostname FROM xdr_data WHERE query_name = 'windows_startup_items'  AND name = 'imDmsSvc'" -From (Get-Date).AddDays(-7) -to get-date
 ```
 
 ## PARAMETERS
 
-### -CustomBody
+### -categoryId
+Query category ID.
+
+```yaml
+Type: String
+Parameter Sets: SavedQuery
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -queryId
+{{ Fill queryId Description }}
+
+```yaml
+Type: String
+Parameter Sets: SavedQuery
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -customBody
 The query to run as a hashtable, see this for query options - https://developer.sophos.com/docs/xdr-query-v1/1/routes/queries/runs/post
 
 ```yaml
 Type: Hashtable
-Parameter Sets: (All)
+Parameter Sets: CustomBody
 Aliases:
 
 Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Query
+{{ Fill Query Description }}
+
+```yaml
+Type: String
+Parameter Sets: CustomQuery
+Aliases:
+
+Required: True
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -From
+Start of time range that is applied when running the query (inclusive).
+It can be in ISO duration format, full UTC timestamp or date only.
+
+```yaml
+Type: Object
+Parameter Sets: SavedQuery, CustomQuery
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -To
+End of time range that is applied when running the query (inclusive).
+It can be in ISO duration format, full UTC timestamp or date only.
+
+```yaml
+Type: Object
+Parameter Sets: SavedQuery, CustomQuery
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -queryName
+{{ Fill queryName Description }}
+
+```yaml
+Type: String
+Parameter Sets: CustomQuery
+Aliases:
+
+Required: False
+Position: Named
+Default value: AdHoc
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ids
+array
+Find endpoints with the specified IDs.
+Must contain from 1 to 1000 items.
+If not specfied then all endpoints are queried
+
+```yaml
+Type: Array
+Parameter Sets: SavedQuery, CustomQuery
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -variables
+Values of variables to be replaced in the template SQL.
+Array of hashes each containg the following keys:
+    name        Variable name
+    dataType    Data types supported for EDR Data Lake queries. 
+                The following values are allowed:
+                    double, integer, text, dateTime, boolean
+    value	    String value of the variable.
+    pivotType	The meaning of an input parameter of a query.
+                The following values are allowed:
+                    deviceId, deviceName, sophosPid, ipAddress, username, sha256, filePath, registryKey, url
+
+```yaml
+Type: Array
+Parameter Sets: SavedQuery, CustomQuery
+Aliases:
+
+Required: False
 Position: Named
 Default value: None
 Accept pipeline input: False
